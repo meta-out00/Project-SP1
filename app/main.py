@@ -38,11 +38,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",  # React / Vite
-        "http://localhost:3000",  # Next.js
-        "http://127.0.0.1:5500",  # VS Code Live Server (HTML ธรรมดา)
-    ],
+    allow_origins=settings.cors_origins_list,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

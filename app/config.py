@@ -11,6 +11,14 @@ class Settings(BaseSettings):
     # --- Database (PostgreSQL) ---
     DATABASE_URL: str
 
+    # --- CORS (รายชื่อ Origin ที่อนุญาต คั่นด้วยเครื่องหมายจุลภาค ,) ---
+    # อย่าใส่ "*" เมื่อ main.py เปิด allow_credentials=True อยู่
+    CORS_ORIGINS: str = (
+        "http://localhost:5173,"
+        "http://localhost:3000,"
+        "http://127.0.0.1:5500"
+    )
+
     # --- Security & JWT (สำหรับ Admin Control Plane) ---
     JWT_SECRET_KEY: str
     JWT_ALGORITHM: str = "HS256"
@@ -30,6 +38,15 @@ class Settings(BaseSettings):
         case_sensitive=True,
         extra="ignore",  # ข้ามตัวแปรอื่นๆ ใน .env ที่ไม่ได้ประกาศไว้ในคลาสนี้
     )
+
+    @property
+    def cors_origins_list(self) -> list[str]:
+        """แปลง CORS_ORIGINS จากข้อความคั่นด้วยลูกน้ำเป็น list ของ Origin"""
+        return [
+            origin.strip().rstrip("/")
+            for origin in self.CORS_ORIGINS.split(",")
+            if origin.strip()
+        ]
 
 
 @lru_cache
